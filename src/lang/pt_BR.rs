@@ -170,7 +170,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Local Port", "Porta Local"),
         ("Local Address", "Endereço Local"),
         ("Change Local Port", "Alterar Porta Local"),
-        ("setup_server_tip", "Conexão pela infraestrutura pública RustDesk. Para mais informações, configure seu próprio servidor."),
+        ("setup_server_tip", "Conexão pela infraestrutura pública de terceiros. Para mais informações, configure seu próprio servidor."),
         ("Too short, at least 6 characters.", "Muito curto, pelo menos 6 caracteres."),
         ("The confirmation is not identical.", "A confirmação não é idêntica."),
         ("Permissions", "Permissões"),

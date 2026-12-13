@@ -1352,6 +1352,14 @@ fn get_valid_subkey() -> String {
     if !get_reg_of(&subkey, "InstallLocation").is_empty() {
         return subkey;
     }
+    // This fork must not adopt an unrelated RustDesk installation.
+    if app_name == "INFOLYNE" {
+        let key = get_subkey(&app_name, true);
+        if !get_reg_of(&key, "InstallLocation").is_empty() {
+            return key;
+        }
+        return get_subkey(&app_name, false);
+    }
     let subkey = get_subkey(IS1, false);
     if !get_reg_of(&subkey, "InstallLocation").is_empty() {
         return subkey;
@@ -2073,8 +2081,8 @@ fn get_public_base_dir() -> PathBuf {
 #[inline]
 pub fn get_custom_client_staging_dir() -> PathBuf {
     get_public_base_dir()
-        .join("RustDesk")
-        .join("RustDeskCustomClientStaging")
+        .join("INFOLYNE")
+        .join("CustomClientStaging")
 }
 
 /// Removes the custom client staging directory.
@@ -4241,7 +4249,7 @@ pub fn message_box(text: &str) {
         .encode_utf16()
         .chain(std::iter::once(0))
         .collect::<Vec<u16>>();
-    let caption = "RustDesk Output"
+    let caption = "INFOLYNE Output"
         .encode_utf16()
         .chain(std::iter::once(0))
         .collect::<Vec<u16>>();

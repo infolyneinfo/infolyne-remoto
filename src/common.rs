@@ -2516,6 +2516,10 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    #[cfg(windows)]
+    {
+        *config::APP_NAME.write().unwrap() = "INFOLYNE".to_owned();
+    }
     // INFOLYNE: defaults for attended support; user settings remain editable.
     #[cfg(windows)]
     {

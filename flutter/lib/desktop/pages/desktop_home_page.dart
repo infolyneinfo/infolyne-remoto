@@ -80,14 +80,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final isOutgoingOnly = bind.isOutgoingOnly();
     final children = <Widget>[
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
-      if (bind.isCustomClient())
-        Align(
-          alignment: Alignment.center,
-          child: loadPowered(context),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(10, 12, 10, 0),
+        child: Image.asset(
+          'assets/infolyne-brand.jpg',
+          width: 180,
+          fit: BoxFit.contain,
         ),
-      Align(
-        alignment: Alignment.center,
-        child: loadLogo(),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
