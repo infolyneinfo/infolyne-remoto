@@ -32,7 +32,7 @@ class DesktopHomePage extends StatefulWidget {
   State<DesktopHomePage> createState() => _DesktopHomePageState();
 }
 
-const borderColor = Color(0xFF2F65BA);
+const borderColor = Color(0xFF08785B);
 
 class _DesktopHomePageState extends State<DesktopHomePage>
     with AutomaticKeepAliveClientMixin, WidgetsBindingObserver {
@@ -88,6 +88,21 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       Align(
         alignment: Alignment.center,
         child: loadLogo(),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+        child: Column(
+          children: [
+            const Icon(Icons.desktop_windows, color: Color(0xFF08785B), size: 28),
+            const Text('INFOLYNE REMOTO', textAlign: TextAlign.center,
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+            InkWell(
+              onTap: () => launchUrl(Uri.parse('https://www.infolyne.com.br')),
+              child: const Text('www.infolyne.com.br',
+                  style: TextStyle(fontSize: 11, color: Color(0xFF08785B))),
+            ),
+          ],
+        ),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
@@ -412,7 +427,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           ),
           if (!isOutgoingOnly)
             Text(
-              translate("desk_tip"),
+              "Compartilhe seu ID e senha temporária somente com o técnico autorizado. Você pode encerrar a sessão a qualquer momento.",
               overflow: TextOverflow.clip,
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -629,8 +644,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
+                  Color(0xFF064E3B),
+                  Color(0xFF08785B),
                 ],
               )),
               padding: EdgeInsets.all(20),
@@ -652,7 +667,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                       <Widget>[
                         if (content.isNotEmpty)
                           Text(
-                            translate(content),
+                            content == "install_tip"
+                                ? "O Windows pode limitar o suporte remoto em modo portátil devido ao UAC. Para suporte com privilégios administrativos, a instalação é opcional."
+                                : translate(content),
                             style: TextStyle(
                                 height: 1.5,
                                 color: Colors.white,
