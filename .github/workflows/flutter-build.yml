@@ -1,4 +1,4 @@
-name: INFOLYNE REMOTO V5
+name: SUPORTE INFOLYNE V6
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         default: true
       upload-tag:
         type: string
-        default: "infolyne-v5"
+        default: "infolyne-v6"
       publish-update-metadata:
         type: boolean
         default: false
@@ -532,14 +532,14 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
           popd
           mkdir -p ./SignOutput
-          mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/INFOLYNE-Remoto-V5.exe
+          mv ./target/release/rustdesk-portable-packer.exe "./SignOutput/SUPORTE INFOLYNE.exe"
                     
-      - name: Upload INFOLYNE REMOTO V5
+      - name: Upload SUPORTE INFOLYNE V6
         if: env.UPLOAD_ARTIFACT == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: INFOLYNE-Remoto-V5
-          path: ./SignOutput/INFOLYNE-Remoto-V5.exe
+          name: SUPORTE-INFOLYNE-V6
+          path: "./SignOutput/SUPORTE INFOLYNE.exe"
           if-no-files-found: error
 
       - name: Add MSBuild to PATH
