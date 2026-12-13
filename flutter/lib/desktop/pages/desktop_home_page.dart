@@ -93,8 +93,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
         child: Column(
           children: [
-            const Icon(Icons.desktop_windows, color: Color(0xFF08785B), size: 28),
-            const Text('INFOLYNE REMOTO', textAlign: TextAlign.center,
+            
+            const Text('SUPORTE INFOLYNE', textAlign: TextAlign.center,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
             InkWell(
               onTap: () => launchUrl(Uri.parse('https://www.infolyne.com.br')),
