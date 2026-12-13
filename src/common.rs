@@ -2516,6 +2516,14 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // INFOLYNE: defaults for attended support; user settings remain editable.
+    #[cfg(windows)]
+    {
+        let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
+        defaults.insert("approve-mode".to_owned(), "password".to_owned());
+        defaults.insert("verification-method".to_owned(), "use-temporary-password".to_owned());
+        defaults.insert("temporary-password-length".to_owned(), "8".to_owned());
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
