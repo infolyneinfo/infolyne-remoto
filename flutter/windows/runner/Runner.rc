@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "INFOLYNE Tecnologia" "\0"
-            VALUE "FileDescription", "INFOLYNE Suporte Remoto" "\0"
+            VALUE "FileDescription", "SUPORTE INFOLYNE" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "rustdesk" "\0"
             VALUE "LegalCopyright", "Copyright 2026 Purslane Tech Pte. Ltd. - Modificado pela INFOLYNE Tecnologia" "\0"
             VALUE "OriginalFilename", "rustdesk.exe" "\0"
-            VALUE "ProductName", "INFOLYNE REMOTO" "\0"
+            VALUE "ProductName", "SUPORTE INFOLYNE" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
