@@ -2,7 +2,7 @@
 name = "rustdesk-portable-packer"
 version = "1.5.5"
 edition = "2021"
-description = "INFOLYNE Suporte Remoto"
+description = "SUPORTE INFOLYNE"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -28,10 +28,10 @@ native-windows-gui = {version = "1.0", default-features = false, features = ["an
 
 [package.metadata.winres]
 LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved. Modificado pela INFOLYNE Tecnologia."
-ProductName = "INFOLYNE REMOTO"
+ProductName = "SUPORTE INFOLYNE"
 OriginalFilename = "rustdesk.exe"
 CompanyName = "INFOLYNE Tecnologia"
-FileDescription = "INFOLYNE Suporte Remoto"
+FileDescription = "SUPORTE INFOLYNE"
 #ProductVersion = ""
 
 [target.'cfg(target_os="windows")'.build-dependencies]
