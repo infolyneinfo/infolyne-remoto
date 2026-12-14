@@ -1,4 +1,4 @@
-name: SUPORTE INFOLYNE V7
+name: SUPORTE INFOLYNE V8
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         default: true
       upload-tag:
         type: string
-        default: "infolyne-v7"
+        default: "infolyne-v8"
       publish-update-metadata:
         type: boolean
         default: false
@@ -545,11 +545,11 @@ jobs:
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe "./SignOutput/SUPORTE INFOLYNE.exe"
                     
-      - name: Upload SUPORTE INFOLYNE V7
+      - name: Upload SUPORTE INFOLYNE V8
         if: env.UPLOAD_ARTIFACT == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: SUPORTE-INFOLYNE-V7
+          name: SUPORTE-INFOLYNE-V8
           path: "./SignOutput/SUPORTE INFOLYNE.exe"
           if-no-files-found: error
 
